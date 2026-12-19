@@ -1,15 +1,23 @@
 {
   "name": "memory",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Two-player Memory card game with four themes and three board sizes, built with TypeScript, Vite and SCSS.",
+  "homepage": "https://memory.wilhelm-global.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/viktor-wilhelm/memory.git"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "keywords": [],
-  "author": "",
+  "author": {
+    "name": "Viktor Wilhelm",
+    "email": "contact@wilhelm-global.com",
+    "url": "https://portfolio.wilhelm-global.com"
+  },
   "license": "ISC",
   "devDependencies": {
     "sass": "^1.103.1",
@@ -17,4 +25,4 @@
     "vite": "^8.2.2",
     "prettier": "^3.3.3"
   }
- }
+}
