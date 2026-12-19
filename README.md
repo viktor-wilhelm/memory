@@ -6,16 +6,9 @@ A Memory card game for two players that runs in the browser. Two players take tu
 
 ## 🌐 Live Demo
 
-👉 **[memory.viktor-wilhelm.de](https://memory.viktor-wilhelm.de/)**
+👉 **[memory.wilhelm-global.com](https://memory.wilhelm-global.com/)**
 
 > 💡 **Tip:** Ctrl + Click → open Live Demo in a new tab
-
-| Version | Link | Built from |
-| --- | --- | --- |
-| Production | [memory.viktor-wilhelm.de](https://memory.viktor-wilhelm.de/) | `main` |
-| Staging | [memory-staging.viktor-wilhelm.de](https://memory-staging.viktor-wilhelm.de/) | `staging`, the version under review |
-
-Changes reach production only after they have been checked on staging, so the two versions can differ.
 
 ![Memory start screen](docs/screenshots/home.png)
 
@@ -91,20 +84,19 @@ The cards are played with mouse or touch.
 - Sass (SCSS) for styling, with per-screen modules and theme tokens
 - HTML and SVG templates in `src/templates`, loaded with Vite's `?raw` imports
 - Prettier for formatting
-- GitHub Actions deploy to IONOS web space over SFTP
+- Hosted on Cloudflare Workers, deployed automatically by Cloudflare Builds
+- GitHub Actions for type check and build checks
 
 ## Getting started
 
-Requirements: Node.js 20.19+ or 22.12+ and [pnpm](https://pnpm.io/).
+Requirements: Node.js 20.19+ or 22.12+ and npm.
 
 ```bash
-pnpm install     # install dependencies
-pnpm dev         # start the dev server, http://localhost:5173 by default
-pnpm build       # type check and build the production bundle into dist/
-pnpm preview     # serve the built dist/ folder locally
+npm ci            # install dependencies from package-lock.json
+npm run dev       # start the dev server, http://localhost:5173 by default
+npm run build     # type check and build the production bundle into dist/
+npm run preview   # serve the built dist/ folder locally
 ```
-
-`pnpm install` may report an ignored build script for `@parcel/watcher`; it is not needed to run or build the app. The repository tracks `package-lock.json` and the deployment workflows install with `npm ci`.
 
 ## Project structure
 
@@ -116,13 +108,13 @@ src/
   templates/    HTML and SVG markup used by the views
   styles/       SCSS: tokens, themes, base, components and per-screen modules
 public/assets/  images per theme and screen
-docs/           screenshots, Figma references, workflow notes
-.github/workflows/  deployment to staging and production
+docs/           screenshots, Figma references
+.github/workflows/  type check and build checks
 ```
 
 ## Branches and deployment
 
-Work happens on `feature/*` or `fix/*` branches that start from `dev`. Changes move from `dev` to `staging` and from `staging` to `main` through pull requests. A push to `staging` or `main` builds the app with `npm ci && npm run build` and uploads `dist/` to the matching site. Details (in German) are in [docs/git-workflow-deployment.md](docs/git-workflow-deployment.md).
+Work happens on `feature/*` or `fix/*` branches that start from `dev`. Changes move from `dev` to `staging` and from `staging` to `main` through pull requests. Every pull request and every push to `dev`, `staging` and `main` runs the type check and production build in GitHub Actions. Cloudflare Builds deploys `main` automatically to [memory.wilhelm-global.com](https://memory.wilhelm-global.com/).
 
 ## Code conventions
 
