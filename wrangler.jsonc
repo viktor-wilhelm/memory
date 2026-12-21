@@ -1,0 +1,10 @@
+{
+  "name": "memory",
+  "compatibility_date": "2026-10-01",
+  // Served only via the custom domain memory.wilhelm-global.com
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "dist"
+  }
+}
