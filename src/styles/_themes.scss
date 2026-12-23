@@ -1,4 +1,5 @@
 [data-theme="code-vibes"] {
+  --color-focus-ring: #ffffff;
   --color-bg: #303131;
   --color-surface: #16211f;
   --color-accent: #2bcfa0;
@@ -31,6 +32,7 @@
 }
 
 [data-theme="games"] {
+  --color-focus-ring: #ffffff;
   --color-bg: #16323a;
   --color-surface: #102730;
   --color-accent: #e8397e;
@@ -63,6 +65,7 @@
 }
 
 [data-theme="da-projects"] {
+  --color-focus-ring: #1e7594;
   --color-bg: #eef3fb;
   --color-surface: #ffffff;
   --color-accent: #2f6fed;
@@ -94,6 +97,7 @@
 }
 
 [data-theme="food"] {
+  --color-focus-ring: #a45212;
   --color-bg: #fdf3ea;
   --color-surface: #ffffff;
   --color-accent: #f0793a;
