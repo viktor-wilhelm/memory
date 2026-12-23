@@ -11,6 +11,29 @@ img {
   user-select: none;
 }
 
+button:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+// The Play button's background grows on focus, so its ring needs more room.
+.screen--home button:focus-visible {
+  outline-offset: 12px;
+}
+
+// Surfaces on which the theme's focus ring color would not be visible.
+.screen--settings {
+  --color-focus-ring: #1a1a1a;
+}
+
+.board__exit-confirm-card {
+  --color-focus-ring: var(--color-popup-text);
+}
+
+[data-theme='da-projects'] .screen--result {
+  --color-focus-ring: #ffffff;
+}
+
 .screen {
   display: flex;
   flex-direction: column;

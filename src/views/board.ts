@@ -1,3 +1,4 @@
+import { DIALOG_BUTTONS } from '../app/focus';
 import { exitGame, selectCard } from '../app/game';
 import { getState, setState } from '../app/state';
 import { fillTemplate, type TemplateValues } from '../app/template';
@@ -97,6 +98,40 @@ function bindExitControls(section: HTMLElement): void {
 }
 
 /**
+ * Moves the focus to the other dialog button, so Tab and Shift+Tab stay inside the dialog.
+ * @param event The Tab key press.
+ */
+function cycleDialogFocus(event: KeyboardEvent): void {
+  event.preventDefault();
+  const buttons = [...document.querySelectorAll<HTMLElement>(DIALOG_BUTTONS.join(', '))];
+  const current = buttons.indexOf(document.activeElement as HTMLElement);
+  buttons[(current + 1) % buttons.length]?.focus();
+}
+
+/**
+ * Handles the keys of the open exit dialog: Escape closes it and Tab cycles through it.
+ * @param event The key press.
+ */
+export function handleDialogKey(event: KeyboardEvent): void {
+  if (!getState().boardExitConfirmOpen) return;
+  if (event.key === 'Escape') setExitDialogOpen(false);
+  if (event.key === 'Tab') cycleDialogFocus(event);
+}
+
+/**
+ * Takes everything behind the open dialog out of the tab order and the accessibility tree.
+ * @param section The board element.
+ * @param isDialogOpen Whether the dialog is shown.
+ */
+function setBoardInert(section: HTMLElement, isDialogOpen: boolean): void {
+  section
+    .querySelectorAll<HTMLElement>('.board__header, .board__grid-wrap')
+    .forEach((element: HTMLElement): void => {
+      element.inert = isDialogOpen;
+    });
+}
+
+/**
  * Selects a card when the player clicks it (one listener for the whole grid).
  * @param section The board element.
  */
@@ -121,6 +156,7 @@ export function renderBoard(): HTMLElement {
   );
   section.dataset.boardSize = state.boardSize;
   bindExitControls(section);
+  setBoardInert(section, state.boardExitConfirmOpen);
   bindCardClicks(section);
   playPendingFlips(section, cards.pendingFlips);
   return section;
