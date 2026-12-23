@@ -21,6 +21,13 @@ A Memory card game for two players that runs in the browser. Two players take tu
 5. The round ends when every pair has been found. The player with more pairs wins; equal scores are a draw.
 6. A Game Over screen shows the final score, followed by the Winner or Draw screen. "Back to start" (or "Home") returns to the start screen for a new round.
 
+### Keyboard controls
+
+- <kbd>Tab</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd> move between buttons, setting groups and cards.
+- Arrow keys choose an option inside a setting group; <kbd>Space</kbd> selects the focused option.
+- <kbd>Enter</kbd> or <kbd>Space</kbd> flips the focused card or presses the focused button.
+- <kbd>Esc</kbd> closes the "quit the game?" dialog.
+
 ## Themes and board sizes
 
 Every theme has its own colors, card backs, 18 card motifs and its own Game Over, Winner and Draw screens.
@@ -75,7 +82,7 @@ On a phone (390 px wide):
 - Themed Game Over, Winner and Draw screens, for example with confetti in Code vibes and a trophy in Gaming.
 - Images cannot be selected or dragged.
 
-The cards are played with mouse or touch.
+The game can be played with mouse, touch or keyboard.
 
 ## Tech stack
 

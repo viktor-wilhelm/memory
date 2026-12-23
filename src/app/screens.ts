@@ -1,9 +1,10 @@
 import { DEFAULT_THEME } from '../config/themes';
-import { renderBoard } from '../views/board';
+import { handleDialogKey, renderBoard } from '../views/board';
 import { renderGameOver } from '../views/game-over';
 import { renderHome } from '../views/home';
 import { renderResult } from '../views/result';
 import { renderSettings } from '../views/settings';
+import { captureBoardFocus, restoreBoardFocus } from './focus';
 import { getState, subscribe } from './state';
 import type { GameState, Screen, ThemeId } from './types';
 
@@ -52,15 +53,17 @@ function restoreRadioFocus(root: HTMLElement, groupName: string): void {
 
 /**
  * Replaces the whole screen with a fresh render of the current state. The replacement drops DOM
- * focus, so a focused radio input is focused again afterwards.
+ * focus, so a focused radio input or board control is focused again afterwards.
  * @param root The app root element.
  */
 function renderCurrentScreen(root: HTMLElement): void {
   const state = getState();
   document.documentElement.dataset.theme = resolveDocumentTheme(state);
   const focusedRadioGroup = findFocusedRadioGroup(root);
+  const boardFocus = captureBoardFocus(root);
   root.replaceChildren(SCREEN_RENDERERS[state.screen]());
   if (focusedRadioGroup) restoreRadioFocus(root, focusedRadioGroup);
+  restoreBoardFocus(root, boardFocus);
 }
 
 /**
@@ -69,5 +72,6 @@ function renderCurrentScreen(root: HTMLElement): void {
  */
 export function mountApp(root: HTMLElement): void {
   subscribe((): void => renderCurrentScreen(root));
+  document.addEventListener('keydown', handleDialogKey);
   renderCurrentScreen(root);
 }
